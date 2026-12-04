@@ -75,6 +75,7 @@ const LOADERS = {
   lightspeed: ['Lightspeed', () => import('./views/LightspeedPage.vue')],
   phasecorrection: ['Phase correction', () => import('./views/PhaseCorrectionPage.vue')],
   wobblescope: ['Wobblescope', () => import('./views/WobblescopePage.vue')],
+  terminal: ['Terminal', () => import('./views/TerminalPage.vue')],
   fleet: ['All printers', () => import('./views/Fleet.vue')],
   files: ['G-code Files', () => import('./views/Files.vue')],
   viewer: ['G-code Viewer', () => import('./views/Viewer.vue')],

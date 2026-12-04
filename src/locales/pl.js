@@ -2797,4 +2797,8 @@ export default {
   "The Z offset goes back to 0 and the nozzle moves there now. A tuned value that was not saved is lost.": "Offset Z wraca do 0, a dysza od razu tam przejeżdża. Niezapisana dostrojona wartość przepadnie.",
   "Phone layout: changes here apply to the phone only. The computer layout stays as it is.": "Układ telefonu: zmiany tutaj dotyczą tylko telefonu. Układ komputera zostaje bez zmian.",
   "The phone layout goes back to default: card order, and the cards and tiles left out. The computer layout stays as it is.": "Układ telefonu wraca do domyślnego: kolejność kart oraz ukryte karty i kafelki. Układ komputera zostaje bez zmian.",
+  "Shell": "Powłoka",
+  "Log in with the printer user's Linux password.": "Zaloguj się hasłem Linux użytkownika drukarki.",
+  "New session": "Nowa sesja",
+  "This printer has no Voyager Terminal installed.": "Na tej drukarce nie zainstalowano Voyager Terminal.",
 }

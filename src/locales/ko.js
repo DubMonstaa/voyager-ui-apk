@@ -2797,4 +2797,8 @@ export default {
   "The Z offset goes back to 0 and the nozzle moves there now. A tuned value that was not saved is lost.": "Z 오프셋이 0으로 돌아가고 노즐이 지금 그 위치로 이동합니다. 저장하지 않은 조정값은 사라집니다.",
   "Phone layout: changes here apply to the phone only. The computer layout stays as it is.": "휴대폰 레이아웃: 여기서 바꾼 내용은 휴대폰에만 적용됩니다. 컴퓨터 레이아웃은 그대로입니다.",
   "The phone layout goes back to default: card order, and the cards and tiles left out. The computer layout stays as it is.": "휴대폰 레이아웃이 기본값으로 돌아갑니다: 카드 순서, 숨긴 카드와 타일. 컴퓨터 레이아웃은 그대로입니다.",
+  "Shell": "셸",
+  "Log in with the printer user's Linux password.": "프린터 사용자의 Linux 비밀번호로 로그인하세요.",
+  "New session": "새 세션",
+  "This printer has no Voyager Terminal installed.": "이 프린터에는 Voyager Terminal이 설치되어 있지 않습니다.",
 }
