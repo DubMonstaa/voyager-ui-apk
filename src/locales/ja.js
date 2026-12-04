@@ -2758,4 +2758,8 @@ export default {
   "Printing ({n}/{total} swaps)": "印刷中（{n}/{total} 回交換）",
   "Filament: {mm} mm": "フィラメント: {mm} mm",
   "Filament: unloaded": "フィラメント: アンロード済み",
+  "Shell": "シェル",
+  "Log in with the printer user's Linux password.": "プリンターのユーザーのLinuxパスワードでログインします。",
+  "New session": "新しいセッション",
+  "This printer has no Voyager Terminal installed.": "このプリンターにはVoyager Terminalがインストールされていません。",
 }

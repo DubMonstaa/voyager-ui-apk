@@ -2758,4 +2758,8 @@ export default {
   "Printing ({n}/{total} swaps)": "Printen ({n}/{total} wissels)",
   "Filament: {mm} mm": "Filament: {mm} mm",
   "Filament: unloaded": "Filament: ontladen",
+  "Shell": "Shell",
+  "Log in with the printer user's Linux password.": "Log in met het Linux-wachtwoord van de printergebruiker.",
+  "New session": "Nieuwe sessie",
+  "This printer has no Voyager Terminal installed.": "Op deze printer is Voyager Terminal niet geïnstalleerd.",
 }

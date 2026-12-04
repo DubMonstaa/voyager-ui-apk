@@ -2748,5 +2748,9 @@
   "Printing ({n} swaps)",
   "Printing ({n}/{total} swaps)",
   "Filament: {mm} mm",
-  "Filament: unloaded"
+  "Filament: unloaded",
+  "Shell",
+  "Log in with the printer user's Linux password.",
+  "New session",
+  "This printer has no Voyager Terminal installed."
 ]

@@ -6,6 +6,7 @@ import { route } from './router';
 import { healthIssues } from './features';
 import { orderKeys } from './calc';
 import { hasWobblescope } from './wobblescope';
+import { hasTerminal } from './terminal';
 
 export const NAV = [
   ['dashboard', 'dash', 'Dashboard'],
@@ -19,6 +20,7 @@ export const NAV = [
   ['viewer', 'cube', 'G-code Viewer', 'Viewer'],
   ['machine', 'cpu', 'Machine'],
   ['health', 'heart', 'Health'],
+  ['terminal', 'shell', 'Terminal'],
   ['wobblescope', 'wave', 'Wobblescope'],
 ];
 // the setup group, apart from the pages
@@ -35,6 +37,8 @@ const PLUGIN_PAGE = {
   lightspeed: () => state.objects.includes('lightspeed'),
   // the Wobblescope page only when the printer has Wobblescope (wobblescope.js finds it)
   wobblescope: () => hasWobblescope.value,
+  // the Terminal page only when the printer has Voyager Terminal (terminal.js finds it)
+  terminal: () => hasTerminal.value,
 };
 const pageThere = (k) => !PLUGIN_PAGE[k] || PLUGIN_PAGE[k]();
 export const navItems = computed(() => NAV.filter(([k]) => route.name === k || pageThere(k)));

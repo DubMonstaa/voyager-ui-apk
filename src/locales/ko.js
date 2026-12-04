@@ -2758,4 +2758,8 @@ export default {
   "Printing ({n}/{total} swaps)": "출력 중 ({n}/{total}회 교체)",
   "Filament: {mm} mm": "필라멘트: {mm} mm",
   "Filament: unloaded": "필라멘트: 언로드됨",
+  "Shell": "셸",
+  "Log in with the printer user's Linux password.": "프린터 사용자의 Linux 비밀번호로 로그인하세요.",
+  "New session": "새 세션",
+  "This printer has no Voyager Terminal installed.": "이 프린터에는 Voyager Terminal이 설치되어 있지 않습니다.",
 }

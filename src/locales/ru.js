@@ -2758,4 +2758,8 @@ export default {
   "Printing ({n}/{total} swaps)": "Печать ({n}/{total} смен)",
   "Filament: {mm} mm": "Филамент: {mm} мм",
   "Filament: unloaded": "Филамент: выгружен",
+  "Shell": "Оболочка",
+  "Log in with the printer user's Linux password.": "Войдите с паролем Linux пользователя принтера.",
+  "New session": "Новый сеанс",
+  "This printer has no Voyager Terminal installed.": "На этом принтере не установлен Voyager Terminal.",
 }

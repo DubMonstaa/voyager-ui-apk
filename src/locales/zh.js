@@ -2758,4 +2758,8 @@ export default {
   "Printing ({n}/{total} swaps)": "打印中（换料 {n}/{total} 次）",
   "Filament: {mm} mm": "耗材：{mm} mm",
   "Filament: unloaded": "耗材：已退料",
+  "Shell": "Shell",
+  "Log in with the printer user's Linux password.": "使用打印机用户的 Linux 密码登录。",
+  "New session": "新会话",
+  "This printer has no Voyager Terminal installed.": "此打印机未安装 Voyager Terminal。",
 }

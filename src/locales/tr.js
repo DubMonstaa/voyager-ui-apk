@@ -2776,4 +2776,8 @@ export default {
   "Printing ({n}/{total} swaps)": "Yazdırılıyor ({n}/{total} değişim)",
   "Filament: {mm} mm": "Filament: {mm} mm",
   "Filament: unloaded": "Filament: boşaltıldı",
+  "Shell": "Kabuk",
+  "Log in with the printer user's Linux password.": "Yazıcı kullanıcısının Linux parolasıyla giriş yap.",
+  "New session": "Yeni oturum",
+  "This printer has no Voyager Terminal installed.": "Bu yazıcıda Voyager Terminal kurulu değil.",
 }

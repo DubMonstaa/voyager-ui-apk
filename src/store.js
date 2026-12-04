@@ -17,6 +17,7 @@ import { notificationDismissKey } from './firmware';
 import { applyBase } from './baseColor';
 import { freeStrips, startLightspeedDiscovery } from './lightspeed';
 import { findWobblescope } from './wobblescope';
+import { findTerminal } from './terminal';
 import {
   pickLayout as pickDeviceLayout,
   withOwnLayout,
@@ -1976,6 +1977,7 @@ export function start() {
   api.connect(host);
   startLightspeedDiscovery(host);
   findWobblescope(host);
+  findTerminal(host);
 
   // sample temperatures every second (same as moonraker's store); the long history (a day, 15 s steps, kept in
   // this browser) takes one of them every 15 s
