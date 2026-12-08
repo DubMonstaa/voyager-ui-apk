@@ -2815,4 +2815,8 @@ export default {
   "The Z offset goes back to 0 and the nozzle moves there now. A tuned value that was not saved is lost.": "Z ofseti 0'a döner ve nozul hemen oraya gider. Kaydedilmemiş ayarlı değer kaybolur.",
   "Phone layout: changes here apply to the phone only. The computer layout stays as it is.": "Telefon düzeni: buradaki değişiklikler yalnızca telefona uygulanır. Bilgisayar düzeni olduğu gibi kalır.",
   "The phone layout goes back to default: card order, and the cards and tiles left out. The computer layout stays as it is.": "Telefon düzeni varsayılana döner: kart sırası, gizlenen kartlar ve kutucuklar. Bilgisayar düzeni olduğu gibi kalır.",
+  "Shell": "Kabuk",
+  "Log in with the printer user's Linux password.": "Yazıcı kullanıcısının Linux parolasıyla giriş yap.",
+  "New session": "Yeni oturum",
+  "This printer has no Voyager Terminal installed.": "Bu yazıcıda Voyager Terminal kurulu değil.",
 }
