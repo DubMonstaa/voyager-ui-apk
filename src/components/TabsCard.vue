@@ -1,13 +1,14 @@
 <script setup>
 // A card with tabs: each tab shows one of the dashboard cards (a module or a custom card). Which cards exist
 // comes from the dashboard (provide 'dashModules'); the active tab is remembered per card in this browser.
-import { computed, inject, ref, watch } from 'vue';
+import { computed, inject, ref, watch, onBeforeUnmount } from 'vue';
 import Icon from './Icon.vue';
 import CardCollapse from './CardCollapse.vue';
 import CellScope from './CellScope.vue';
 import CustomCard from './CustomCard.vue';
 import { state } from '../store';
 import { t } from '../i18n';
+import { tabsActive } from '../tabsActive';
 const props = defineProps({ id: String });
 const modules = inject('dashModules', {});
 const c = computed(() => state.settings.customCards?.[props.id] || { type: 'tabs', tabs: [] });
@@ -30,6 +31,13 @@ function pick(tb) {
   } catch {}
 }
 const cur = computed(() => tabs.value.find((tb) => tb.id === active.value));
+// which card is showing, for the options button while customizing (tabsActive.js)
+watch(
+  () => cur.value?.card,
+  (card) => (tabsActive[props.id] = card || null),
+  { immediate: true },
+);
+onBeforeUnmount(() => delete tabsActive[props.id]);
 const nameOf = (card) =>
   card.startsWith('c_')
     ? state.settings.customCards?.[card]?.name || t('Custom')

@@ -78,6 +78,7 @@ import { pushDown, mergeOrder } from '../calc';
 import { dashboardSize } from '../dashboardSize';
 import { orderMacros, macroDesc } from '../macros';
 import SortList from '../components/SortList.vue';
+import { tabsActive } from '../tabsActive';
 import ButtonParams from '../components/ButtonParams.vue';
 import ControlEditor from '../components/ControlEditor.vue';
 import PhoneDesigner from '../components/PhoneDesigner.vue';
@@ -1429,6 +1430,16 @@ function detachCard(i) {
                 @click="optsFor = it.i"
               >
                 <Icon name="gear" :size="15" />
+              </button>
+              <!-- a tabs card: the options (or the editor) of the card its open tab shows -->
+              <button
+                v-else-if="tabsActive[it.i] && canEdit(tabsActive[it.i])"
+                class="btn ibtn sm"
+                :aria-label="t('Options {name}', { name: t(nameOf(tabsActive[it.i])) })"
+                :data-tip="t('Options {name}', { name: t(nameOf(tabsActive[it.i])) })"
+                @click="editFromCard(tabsActive[it.i])"
+              >
+                <Icon :name="isCustom(tabsActive[it.i]) ? 'pencil' : 'gear'" :size="15" />
               </button>
               <button
                 class="btn ibtn sm sw"
