@@ -24,6 +24,8 @@ import ToolheadStyle from '../components/ToolheadStyle.vue';
 import ExtruderCard from '../components/ExtruderCard.vue';
 import LimitsCard from '../components/LimitsCard.vue';
 import PrintCard from '../components/PrintCard.vue';
+import PrintCardCustom from '../components/PrintCardCustom.vue';
+import { PRINTX_STATS, PRINTX_DEFAULT, pxOrder } from '../printCardParts';
 import MmuCard from '../components/MmuCard.vue';
 import PowerCard from '../components/PowerCard.vue';
 import HardwareCard from '../components/HardwareCard.vue';
@@ -120,6 +122,8 @@ const MODULES = {
     opts: true,
   },
   print: { c: PrintCard, n: 'Print Status', min: [5, 3], def: [12, 3] },
+  // the same, with each part shown or hidden in its options (a larger thumbnail when the rest is up in the top bar)
+  printx: { c: PrintCardCustom, n: 'Print Status Customizable', min: [3, 2], def: [12, 3], opts: true },
   thumb: { c: ThumbCard, n: 'Thumbnail', min: [2, 3], def: [4, 6] },
   ledfx: {
     c: LedEffectsCard,
@@ -231,6 +235,7 @@ const MODULE_ICON = {
   printctl: 'sliders',
   printplus: 'sliders',
   print: 'printer3d',
+  printx: 'printer3d',
   thumb: 'image',
   ledfx: 'bulb',
   lightspeed: 'brand:lightspeed',
@@ -537,7 +542,7 @@ let printSeed = null; // the idle cards as the printing tab first showed them
 const layout = ref(applyCollapsed(clean(srcLayout())));
 // the print card on the grid already shows the running print, so the print bar under the top bar steps aside here
 // (App.vue); in the one-column phone layout the card is far down, so the bar stays
-watchEffect(() => (state.dashPrintCard = wide.value && layout.value.some((x) => x.i === 'print')));
+watchEffect(() => (state.dashPrintCard = wide.value && layout.value.some((x) => x.i === 'print' || x.i === 'printx')));
 onBeforeUnmount(() => (state.dashPrintCard = false));
 // which cards are on the dashboard now (Machine Limits leaves speed and flow to the Print controls card)
 provide('dashModules', MODULES); // the tabs card shows other cards by id
@@ -574,6 +579,9 @@ function reload() {
   printSeed = mode.value === 'print' && !state.settings.layoutPrint ? shape(layout.value) : null;
 }
 watch(mode, reload);
+// editing the printing layout: the print cards and the top bar show an example print (printPreview.js)
+watchEffect(() => (state.editPrintLayout = !!state.editDash && mode.value === 'print'));
+onBeforeUnmount(() => (state.editPrintLayout = false));
 watch(() => Object.keys(MODULES).filter(away).join(), reload);
 // a restored settings file (or a reset, or Go back) replaces the settings as a whole: show its cards at once, so the
 // old layout still on screen is never written back over the restored one
@@ -989,6 +997,20 @@ const pco = computed(() => {
   const o = state.settings.cardOpts || (state.settings.cardOpts = {});
   return o.printctl || (o.printctl = { stack: false });
 });
+// the customizable Print Status card's parts (printCardParts.js): stored whole, the defaults filled in
+const pxo = computed(() => {
+  const o = state.settings.cardOpts || (state.settings.cardOpts = {});
+  // created here the first time, then read back from the store, so it is the tracked object (not the plain one)
+  if (!o.printx) o.printx = { ...PRINTX_DEFAULT, stats: [...PRINTX_DEFAULT.stats] };
+  return o.printx;
+});
+const PX_PARTS = [['thumb', 'Thumbnail', 'The picture of the model, as large as the card is tall.']];
+const PX_LABEL = Object.fromEntries(PRINTX_STATS);
+const pxOrd = computed(() => pxOrder(pxo.value));
+function pxStat(k) {
+  const on = pxo.value.stats || [];
+  pxo.value.stats = on.includes(k) ? on.filter((x) => x !== k) : [...on, k];
+}
 const ppo = computed(() => {
   const o = state.settings.cardOpts || (state.settings.cardOpts = {});
   return o.printplus || (o.printplus = { sliders: false, stack: false, livez: true, extrude: true });
@@ -1666,6 +1688,35 @@ function detachCard(i) {
     </div>
   </Modal>
 
+  <Modal v-if="optsFor === 'printx'" :title="t('Print Status Customizable')" width="520px" @close="optsFor = null">
+    <span class="mu" style="font-size: 12.5px">{{
+      t(
+        'What the card shows. The macro message is always on top; the thumbnail is square and as tall as the card. The state, file and progress are in the top bar.',
+      )
+    }}</span>
+    <div v-for="[k, l, d] in PX_PARTS" :key="k" class="row" style="justify-content: space-between">
+      <div class="col" style="gap: 2px">
+        <b>{{ t(l) }}</b
+        ><span class="mu" style="font-size: 12.5px">{{ t(d) }}</span>
+      </div>
+      <Toggle :model-value="pxo[k] !== false" :label="t(l)" @update:model-value="pxo[k] = $event" />
+    </div>
+    <div class="col" style="gap: 6px">
+      <b>{{ t('Numbers') }}</b>
+      <span class="mu" style="font-size: 12.5px">{{ t('Drag them into the order the card shows them in.') }}</span>
+      <SortList class="pxl" :model-value="pxOrd" @update:model-value="pxo.order = $event">
+        <template #default="{ item: k }">
+          <span class="grow">{{ t(PX_LABEL[k]) }}</span>
+          <Toggle
+            :model-value="(pxo.stats || []).includes(k)"
+            :label="t(PX_LABEL[k])"
+            @update:model-value="pxStat(k)"
+          />
+        </template>
+      </SortList>
+    </div>
+  </Modal>
+
   <Modal v-if="titleFor" :title="t('Card title')" width="420px" @close="titleFor = null">
     <span class="lbl">{{ t('Shown instead of the name the card comes with. Leave it empty to keep that name.') }}</span>
     <div class="row">
@@ -1914,6 +1965,17 @@ function detachCard(i) {
   border-radius: 12px;
   font-weight: 600;
   font-size: 14px;
+}
+.pxl {
+  gap: 4px;
+}
+.pxl :deep(.sr) {
+  gap: 6px;
+  padding: 4px 8px 4px 2px;
+  background: var(--s1);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
 }
 .dbar .vsep {
   width: 1px;
