@@ -114,7 +114,8 @@ const MODULES = {
   printplus: {
     c: MorePrintControlsCard,
     n: 'More print controls (speed, flow, Live Z, extrude)',
-    min: [3, 4],
+    min: [1, 5],
+    minPx: 230, // the narrow layout fits from about 230 px; how many columns that is depends on the screen
     def: [4, 6],
     scale: true,
     opts: true,
@@ -1663,6 +1664,19 @@ function detachCard(i) {
         }}</span>
       </div>
       <Toggle :model-value="ppo.extrude !== false" :label="t('Extruder')" @update:model-value="ppo.extrude = $event" />
+    </div>
+    <div class="row" style="justify-content: space-between">
+      <div class="col" style="gap: 2px">
+        <b>{{ t('Live Z or extruder by print state') }}</b
+        ><span class="mu" style="font-size: 12.5px">{{
+          t('Live Z while printing, the extruder when paused, cancelled or idle, in the same place. Off: both.')
+        }}</span>
+      </div>
+      <Toggle
+        :model-value="ppo.byState !== false"
+        :label="t('Live Z or extruder by print state')"
+        @update:model-value="ppo.byState = $event"
+      />
     </div>
   </Modal>
 
