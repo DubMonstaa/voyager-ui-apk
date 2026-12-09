@@ -173,6 +173,7 @@ export const DEFAULT_SETTINGS = () => ({
   setupDone: false,
   migratedCarbon: false,
   cardOpts: {},
+  cardEditButton: false, // a card's options / edit button in its title bar outside Customize too (CardCollapse.vue)
   cardColors: {}, // dashboard card -> tint name ('cool'...), '#rrggbb' or 'none' // per dashboard module options, e.g. macros: { scroll, showHidden, hidden: [] }
   cardTitles: {}, // dashboard card -> { name, icon, color } of the user's own (CardTitle)
   heaterBase: {}, // 'extruder@250' -> { power, fan, t, heat, from } first measurement, compared on the Health page
