@@ -113,6 +113,8 @@ export const DEFAULT_SETTINGS = () => ({
   searchContent: true, // Ctrl+K also searches inside .py .sh .txt files in the config folder
   heightmap: { colorAuto: true, colorLim: 0.1, zAuto: true, zMax: 0.5, palette: 'voyager', wire: false, view: 'fl' }, // colour range and 3D z axis, auto = from the mesh
   printBar: 'band', // where the running print shows: band (its own bar under the top bar) | top (compact pill in the top bar)
+  topSpark: true, // speed and flow of the last minute drawn over that pill while printing (TopSpark.vue)
+  topPrint: true, // the running print (state, file, progress) as the top bar's status pill and progress bar, on this screen (TopBar.vue)
   favScale: 1, // size of the favorite buttons (0.7 to 1.3); the bar follows the buttons
   favBar: 'always', // favorites bar under the top bar: always | dashboard | off (a Favorites card can go on the dashboard)
   compactCards: true, // dashboard cards with less padding, a thinner title bar and a tighter grid
@@ -303,6 +305,8 @@ export const LAYOUT_KEYS = [
   'topUpload',
   'topLock',
   'topPower',
+  'topPrint',
+  'topSpark',
 ];
 // Moonraker lists cameras from moonraker.conf first, then the saved ones in database (uid) order, and moves a
 // camera to the end when it is renamed, so the same two cameras could come back in a different order and
@@ -467,6 +471,7 @@ export const state = reactive({
   uiUpdate: null, // { name, version, remote } when Moonraker's update manager has a newer Voyager UI
   cache: {},
   editDash: false,
+  editPrintLayout: false, // Customize is on the printing layout (the print cards show an example print, printPreview.js)
   printerName: '',
   showExclude: false,
   excludePick: null, // object name picked in the viewer, asked at once by ExcludeModal
