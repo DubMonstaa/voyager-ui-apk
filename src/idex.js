@@ -6,6 +6,7 @@
 export const IDEX_PARTS = [
   ['mode', 'Mode switch', true, 'modes'],
   ['draw', 'Printer drawing', true, ''],
+  ['cam', 'Camera during automatic VAOC', true, 'cam'],
   ['name', 'Filament name', true, 'lanes'],
   ['weight', 'Grams left', true, 'lanes'],
   ['temp', 'Nozzle temperature', false, ''],
@@ -33,6 +34,7 @@ export function idexParts(objects, commands) {
     park: cmd('IDEX_PARK'),
     vaoc: cmd('VAOC_AUTO'),
     offset: has('save_variables'),
+    cam: has('vaoc_auto'),
   };
 }
 
@@ -54,6 +56,15 @@ export function idexHeads({ mode, active }, x, park, bed, homed = true) {
       { x: mode === 'copy' ? x + bed / 2 : bed - x, on: true },
     ];
   return [0, 1].map((i) => ({ x: i === active ? x : park[i], on: i === active }));
+}
+
+// RatOS's nozzle camera: always crowsnest's first one, on the printer's web server, or on the RatOS configurator's
+// port when this site does not pass cameras on
+export function cameraUrls(webBase, loc) {
+  const own = new URL(webBase || loc.origin, loc.origin);
+  const other = new URL(own);
+  other.port = '82';
+  return [...new Set([own.origin, other.origin])].map((u) => u + '/webcam/?action=stream');
 }
 
 // the part of a spool that is left, 0-100, or null when its full weight is not known

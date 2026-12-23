@@ -1,6 +1,6 @@
 // the IDEX filament card's data (idex.js), with what a RatOS IDEX printer reports
 import { describe, it, expect } from 'vitest';
-import { idexMode, idexHeads, idexParts, idexShows, spoolPct, placeIdexCard } from '../src/idex.js';
+import { idexMode, idexHeads, idexParts, idexShows, spoolPct, placeIdexCard, cameraUrls } from '../src/idex.js';
 const PARK = [-58.6, 359.99];
 
 describe('IDEX', () => {
@@ -45,6 +45,12 @@ describe('IDEX', () => {
   it('shows its parts by default or as set', () => {
     expect([idexShows(undefined, 'mode'), idexShows({}, 'vaoc')]).toEqual([true, false]);
     expect([idexShows({ mode: false }, 'mode'), idexShows({ vaoc: true }, 'vaoc')]).toEqual([false, true]);
+  });
+  it('finds the nozzle camera on the printer', () => {
+    const loc = new URL('http://idex.local/');
+    const both = ['http://idex.local/webcam/?action=stream', 'http://idex.local:82/webcam/?action=stream'];
+    expect(cameraUrls('', loc)).toEqual(both);
+    expect(cameraUrls('http://idex.local', new URL('http://vc4.local/'))).toEqual(both);
   });
   it('works out what is left of a spool', () => {
     expect(spoolPct(250, 500)).toBe(50);

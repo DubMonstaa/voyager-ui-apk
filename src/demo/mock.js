@@ -3008,6 +3008,22 @@ gcodeScript = function (sc) {
     pushStatus({ ['gcode_macro _IDEX_' + m[1]]: { enabled: !!m[2].trim() } });
     return 'ok';
   }
+  if (/^VAOC_AUTO$/.test(S) && status.vaoc_auto) {
+    const view = (step, x, y, more) => ({
+      step,
+      size: [1920, 1080],
+      circles: x ? [46, 120, 210].map((r) => ({ x, y, r })) : [],
+      result: '',
+      failed: false,
+      ...more,
+    });
+    const at = (ms, busy, v) => setTimeout(() => pushStatus({ vaoc_auto: { busy, view: v } }), ms);
+    at(0, true, view('Moving T0 over the camera'));
+    at(2000, true, view('Measuring T0', 963, 538));
+    at(4000, true, view('Measuring T1', 978, 527));
+    at(6000, false, view('', 0, 0, { result: 'T1 offset saved' }));
+    return 'ok';
+  }
   if ((m = S.match(/^IDEX_FIRST_LAYERS ENABLE=(\d)/)) && status.idex_first_layers) {
     pushStatus({ idex_first_layers: { enabled: m[1] === '1' } });
     return 'ok';

@@ -3,11 +3,12 @@
 // into them, and per toolhead its spool, what is left of it, and load / unload. The filament part comes from the
 // AFC_lane objects T0 and T1 when the printer has them. Its options (the gear in Customize, cardOpts.idex, idex.js)
 // pick the parts. What moves the printer needs a second click and is locked while it prints.
-import { computed, ref, onBeforeUnmount } from 'vue';
+import { computed, ref, watch, onBeforeUnmount } from 'vue';
 import CardTitle from './CardTitle.vue';
 import CardCollapse from './CardCollapse.vue';
 import Icon from './Icon.vue';
 import Toggle from './Toggle.vue';
+import VaocView from './VaocView.vue';
 import { state, S, gcode, isPrinting, mmuLocked } from '../store';
 import { idexParts, idexShows, idexMode, idexHeads, spoolPct } from '../idex';
 import { t } from '../i18n';
@@ -107,6 +108,22 @@ const moveTip = computed(() =>
 );
 const vaocBusy = computed(() => !!S('vaoc_auto').busy);
 
+// while the automatic VAOC measures (at the start of a print), its camera takes the drawing's place; its result
+// stays a moment, longer when it failed
+const camOn = ref(false);
+let camTimer = 0;
+watch(
+  vaocBusy,
+  (on, was) => {
+    clearTimeout(camTimer);
+    if (on) camOn.value = true;
+    else if (was) camTimer = setTimeout(() => (camOn.value = false), S('vaoc_auto').view?.failed ? 10000 : 4000);
+  },
+  { immediate: true },
+);
+onBeforeUnmount(() => clearTimeout(camTimer));
+const showCam = computed(() => camOn.value && show('cam'));
+
 // ---- the switches: RatOS keeps join and swap for the next print and refuses both in copy and mirror mode
 const switches = computed(() =>
   [
@@ -172,7 +189,8 @@ const perTool = computed(() => show('name', 'lanes') || show('weight', 'lanes') 
       <CardCollapse />
     </div>
 
-    <svg v-if="show('draw', '')" class="rail" viewBox="0 0 406 166" role="img" :aria-label="scene">
+    <VaocView v-if="showCam" class="rail cam" />
+    <svg v-else-if="show('draw', '')" class="rail" viewBox="0 0 406 166" role="img" :aria-label="scene">
       <template v-if="there.lanes">
         <template v-for="i in TOOLS" :key="'f' + i">
           <template v-if="lanes[i].loaded">
@@ -306,6 +324,9 @@ const perTool = computed(() => show('name', 'lanes') || show('weight', 'lanes') 
   max-height: 260px;
   background: var(--bg);
   border-radius: var(--r);
+}
+.rail.cam {
+  min-height: 150px;
 }
 .metal {
   fill: color-mix(in srgb, var(--mu2) 45%, var(--s2));
